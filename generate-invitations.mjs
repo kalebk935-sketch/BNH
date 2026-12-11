@@ -1,0 +1,119 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+const sourcePath = path.join(projectRoot, 'INV-000.html');
+const dataPath = path.join(projectRoot, 'Script', 'invitations.json');
+const outputDirectory = path.join(projectRoot, 'Invitations');
+const template = fs.readFileSync(sourcePath, 'utf8');
+const invitees = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+const tableNames = {
+  1: 'JASMIN',
+  2: 'ORCHIDEE',
+  3: 'LYS',
+  4: 'VIOLETTE',
+  5: 'TOURNESOL',
+  6: 'BLEUET',
+  7: 'CIGALEE',
+  8: 'CHRYSANTHEME',
+  9: 'CINEMONE',
+  10: 'JACINTHE',
+  11: 'COQUELICOT',
+  12: 'FRANGIPANIER',
+  13: 'MIMOSA',
+  14: 'ALAMANDA'
+};
+
+if (invitees.length !== 75) {
+  throw new Error(`75 entrées attendues dans Script/invitations.json, ${invitees.length} trouvées.`);
+}
+
+function escapeHtml(value) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+const guestSectionPattern = /    <section class="guest-section reveal"[\s\S]*?    <\/section>/;
+if (!guestSectionPattern.test(template)) {
+  throw new Error('La section des invités est introuvable dans INV-000.html.');
+}
+
+fs.mkdirSync(outputDirectory, { recursive: true });
+for (const filename of fs.readdirSync(outputDirectory)) {
+  if (/^INV-\d{3}-.+\.html$/i.test(filename)) {
+    fs.unlinkSync(path.join(outputDirectory, filename));
+  }
+}
+
+for (const invitee of invitees) {
+  const name = escapeHtml(invitee.name);
+  const tableName = tableNames[invitee.table];
+  if (!tableName) {
+    throw new Error(`Nom de table manquant pour le numéro ${invitee.table}.`);
+  }
+  const guestSection = `    <section class="guest-section reveal" aria-labelledby="guest-title">
+      <div class="guest-frame">
+        <p class="eyebrow">CETTE INVITATION EST POUR</p>
+        <h2 id="guest-title" class="guest-names"><span>${name}</span></h2>
+        <div class="short-rule" aria-hidden="true"></div>
+        <p class="guest-message">Jessica et Bonheur seraient heureux de vous accueillir pour célébrer cette journée à vos côtés.</p>
+        <p class="guest-table-line">VOTRE TABLE <strong>${tableName}</strong></p>
+      </div>
+    </section>`;
+  const html = template
+    .replace(guestSectionPattern, guestSection)
+    .replace('<title>Une célébration de l’amour — LEGACY</title>', `<title>Invitation de ${name} — LEGACY</title>`);
+  const filename = `INV-${invitee.id}.html`;
+  fs.writeFileSync(path.join(outputDirectory, filename), html, 'utf8');
+}
+
+const readme = [
+  '# Registre des invitations',
+  '',
+  'Répertoire des 75 invitations. Les pages HTML personnalisées se trouvent dans le dossier `Invitations/`.',
+  '',
+  '| N° invitation | Invité(s) | Téléphone / remarque du PDF |',
+  '| --- | --- | --- |',
+  ...invitees.map(({ id, name, phone }) => `| INV-${id} | ${name} | ${phone} |`),
+  ''
+].join('\n');
+fs.writeFileSync(path.join(projectRoot, 'README.md'), readme, 'utf8');
+
+const generatedFiles = fs.readdirSync(outputDirectory).filter((filename) => /^INV-\d{3}\.html$/.test(filename));
+const readmeContent = fs.readFileSync(path.join(projectRoot, 'README.md'), 'utf8');
+const validationErrors = [];
+
+if (generatedFiles.length !== invitees.length) {
+  validationErrors.push(`${invitees.length} fichiers attendus, ${generatedFiles.length} trouvés`);
+}
+
+for (const invitee of invitees) {
+  const filename = `INV-${invitee.id}.html`;
+  const html = fs.readFileSync(path.join(outputDirectory, filename), 'utf8');
+  const tableName = tableNames[invitee.table];
+  const expectedReadmeRow = `| INV-${invitee.id} | ${invitee.name} | ${invitee.phone} |`;
+
+  if (!html.includes(`<span>${escapeHtml(invitee.name)}</span>`)) {
+    validationErrors.push(`nom incorrect dans ${filename}`);
+  }
+  if (!html.includes(`<p class="guest-table-line">VOTRE TABLE <strong>${tableName}</strong></p>`)) {
+    validationErrors.push(`nom de table incorrect dans ${filename}`);
+  }
+  if (/VOTRE TABLE\s*<strong>\d+<\/strong>/.test(html)) {
+    validationErrors.push(`un numéro de table apparaît encore dans ${filename}`);
+  }
+  if (!readmeContent.includes(expectedReadmeRow)) {
+    validationErrors.push(`ligne README incorrecte pour INV-${invitee.id}`);
+  }
+}
+
+if (validationErrors.length) {
+  throw new Error(validationErrors.join('\n'));
+}
+
+console.log(`${generatedFiles.length} invitations numérotées et 75 lignes README générées et vérifiées.`);

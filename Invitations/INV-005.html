@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="L’invitation des mariés Jessica et Bonheur, créée par LEGACY.">
+  <title>Invitation de Alphonsine Yanga — LEGACY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+  <header class="site-header invitation-header">
+    <span class="wordmark" aria-label="LEGACY">LEGACY<span class="wordmark-dot">.</span></span>
+  </header>
+
+  <section class="invitation-gate" id="invitation-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-frame">
+      <p class="eyebrow gate-eyebrow">LEGACY · UNE ATTENTION POUR VOUS</p>
+      <div class="gate-lock" aria-hidden="true">
+        <span class="gate-lock-shackle"></span>
+        <span class="gate-lock-body"><i></i></span>
+      </div>
+      <h1 id="gate-title">Un moment précieux<br><em>vous attend</em></h1>
+      <p class="gate-intro">Cette invitation vous est réservée.<br>Entrez votre code personnel pour la découvrir.</p>
+      <form class="gate-form" id="invitation-code-form" novalidate>
+        <label class="visually-hidden" for="invitation-code">Votre code à 5 chiffres</label>
+        <input id="invitation-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{5}" maxlength="5" placeholder="· · · · ·" aria-describedby="gate-message" required>
+        <button class="gate-submit" type="submit">Ouvrir mon invitation <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="gate-message" id="gate-message" role="status" aria-live="polite">Un code à 5 chiffres vous a été communiqué.</p>
+      <div class="fine-ornament gate-ornament" aria-hidden="true"><span></span><i>✳</i><span></span></div>
+    </div>
+  </section>
+
+  <main class="invitation-layout" id="invitation-content" hidden inert>
+    <section class="cover" aria-labelledby="cover-title">
+      <img class="cover-image" src="../Resources/images/jbm_cover.jpeg" alt="Couverture de l’invitation de mariage" fetchpriority="high">
+      <div class="cover-shade" aria-hidden="true"></div>
+      <div class="cover-arch" aria-hidden="true"><span></span></div>
+      <div class="cover-copy reveal is-visible">
+        <p class="eyebrow cover-eyebrow">LEGACY · VOUS ÊTES ATTENDUS</p>
+        <h1 id="cover-title">Une célébration<br><em>de l’amour</em></h1>
+        <p class="cover-date">Vendredi 18 décembre 2026</p>
+        <a class="enter-link" href="#couple"><span>Entrer dans notre univers</span><span class="enter-arrow" aria-hidden="true">↓</span></a>
+      </div>
+      <div class="cover-caption" aria-hidden="true"><span>UN JOUR · UNE PROMESSE</span><span>SCROLL POUR DÉCOUVRIR</span></div>
+    </section>
+
+    <section class="couple-section section-shell reveal" id="couple" aria-labelledby="couple-title">
+      <p class="eyebrow" id="couple-title">DEUX HISTOIRES, UN MÊME CHEMIN</p>
+      <div class="names-lockup">
+        <h2 class="name-bride">Jessica</h2>
+        <span class="ampersand" aria-hidden="true">&amp;</span>
+        <h2 class="name-groom">Bonheur</h2>
+      </div>
+      <div class="fine-ornament" aria-hidden="true"><span></span><i>✳</i><span></span></div>
+      <p class="couple-description">Depuis leur première rencontre au bord de la mer, Jessica et Bonheur écrivent à deux une histoire faite de douceur, de curiosité et de joie. Ils seraient heureux de vous avoir près d’eux pour en célébrer un nouveau chapitre.</p>
+      <p class="couple-signature">Avec joie, nous vous attendons.</p>
+    </section>
+
+    <section class="guest-section reveal" aria-labelledby="guest-title">
+      <div class="guest-frame">
+        <p class="eyebrow">CETTE INVITATION EST POUR</p>
+        <h2 id="guest-title" class="guest-names"><span>Alphonsine Yanga</span></h2>
+        <div class="short-rule" aria-hidden="true"></div>
+        <p class="guest-message">Jessica et Bonheur seraient heureux de vous accueillir pour célébrer cette journée à vos côtés.</p>
+        <p class="guest-table-line">VOTRE TABLE <strong>JASMIN</strong></p>
+      </div>
+    </section>
+
+    <section class="venue-section section-shell reveal" data-venue="jessica-bonheur" aria-labelledby="venue-title"></section>
+
+    <section class="program-section reveal" aria-labelledby="program-title">
+      <div class="program-inner">
+        <div class="section-heading">
+          <p class="eyebrow">AU FIL DE LA JOURNÉE</p>
+          <h2 id="program-title">Le programme</h2>
+          <p class="section-subtitle">Les beaux instants se savourent ensemble.</p>
+        </div>
+        <ol class="program-list" data-program="jessica-bonheur"></ol>
+      </div>
+    </section>
+
+    <footer class="invitation-footer">
+      <audio id="invitation-audio" loop preload="auto" aria-hidden="true"><source src="../Resources/audio/Canon%20in%20D%20(Pachelbel_s%20Canon)%20-%20Cello%20_%20Piano%20[BEST%20WEDDING%20VERSION](MP3_160K).mp3" type="audio/mpeg"></audio>
+      <div class="fine-ornament" aria-hidden="true"><span></span><i>✳</i><span></span></div>
+      <p>Avec tout notre amour</p>
+      <span class="footer-wordmark">LEGACY</span>
+    </footer>
+  </main>
+  <script src="../Script/invitation-codes.js" defer></script>
+  <script src="../Script/programmes.js" defer></script>
+  <script src="../Script/lieux.js" defer></script>
+  <script src="../Script/animations.js" defer></script>
+</body>
+</html>
