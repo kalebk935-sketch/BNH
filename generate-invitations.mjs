@@ -53,12 +53,16 @@ for (const filename of fs.readdirSync(outputDirectory)) {
 for (const invitee of invitees) {
   const name = escapeHtml(invitee.name);
   const tableName = tableNames[invitee.table];
+  const isCouple = Number(invitee.id) <= 63;
+  const guestEyebrow = isCouple ? 'À L’ATTENTION DU COUPLE' : 'CETTE INVITATION EST POUR';
+
   if (!tableName) {
     throw new Error(`Nom de table manquant pour le numéro ${invitee.table}.`);
   }
+
   const guestSection = `    <section class="guest-section reveal" aria-labelledby="guest-title">
       <div class="guest-frame">
-        <p class="eyebrow">CETTE INVITATION EST POUR</p>
+        <p class="eyebrow">${guestEyebrow}</p>
         <h2 id="guest-title" class="guest-names"><span>${name}</span></h2>
         <div class="short-rule" aria-hidden="true"></div>
         <p class="guest-message">Jessica et Bonheur seraient heureux de vous accueillir pour célébrer cette journée à vos côtés.</p>
@@ -72,8 +76,7 @@ for (const invitee of invitees) {
   const html = template
     .replace(guestSectionPattern, guestSection)
     .replace('<title>Une célébration de l’amour — LEGACY</title>', `<title>Invitation de ${name} — LEGACY</title>`);
-  const filename = `INV-${invitee.id}.html`;
-  fs.writeFileSync(path.join(outputDirectory, filename), html, 'utf8');
+  fs.writeFileSync(path.join(outputDirectory, `INV-${invitee.id}.html`), html, 'utf8');
 }
 
 const readme = [
@@ -81,9 +84,9 @@ const readme = [
   '',
   'Répertoire des 75 invitations. Les pages HTML personnalisées se trouvent dans le dossier `Invitations/`.',
   '',
-  '| N° invitation | Invité(s) | Téléphone / remarque du PDF |',
-  '| --- | --- | --- |',
-  ...invitees.map(({ id, name, phone }) => `| INV-${id} | ${name} | ${phone} |`),
+  '| N° invitation | Type | Invité(s) | Téléphone / remarque du PDF |',
+  '| --- | --- | --- | --- |',
+  ...invitees.map(({ id, name, phone }) => `| INV-${id} | ${Number(id) <= 63 ? 'Couple' : 'Individuel'} | ${name} | ${phone} |`),
   ''
 ].join('\n');
 fs.writeFileSync(path.join(projectRoot, 'README.md'), readme, 'utf8');
@@ -100,10 +103,15 @@ for (const invitee of invitees) {
   const filename = `INV-${invitee.id}.html`;
   const html = fs.readFileSync(path.join(outputDirectory, filename), 'utf8');
   const tableName = tableNames[invitee.table];
-  const expectedReadmeRow = `| INV-${invitee.id} | ${invitee.name} | ${invitee.phone} |`;
+  const isCouple = Number(invitee.id) <= 63;
+  const guestEyebrow = isCouple ? 'À L’ATTENTION DU COUPLE' : 'CETTE INVITATION EST POUR';
+  const expectedReadmeRow = `| INV-${invitee.id} | ${isCouple ? 'Couple' : 'Individuel'} | ${invitee.name} | ${invitee.phone} |`;
 
   if (!html.includes(`<span>${escapeHtml(invitee.name)}</span>`)) {
     validationErrors.push(`nom incorrect dans ${filename}`);
+  }
+  if (!html.includes(`<p class="eyebrow">${guestEyebrow}</p>`)) {
+    validationErrors.push(`indication couple/individuel incorrecte dans ${filename}`);
   }
   if (!html.includes(`<strong class="guest-table-name">${tableName}</strong>`)) {
     validationErrors.push(`nom de table incorrect dans ${filename}`);
@@ -120,4 +128,4 @@ if (validationErrors.length) {
   throw new Error(validationErrors.join('\n'));
 }
 
-console.log(`${generatedFiles.length} invitations numérotées et 75 lignes README générées et vérifiées.`);
+console.log(`${generatedFiles.length} invitations générées et vérifiées : 63 couples, 12 invitations individuelles.`);
