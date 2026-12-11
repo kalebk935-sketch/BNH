@@ -62,7 +62,11 @@ for (const invitee of invitees) {
         <h2 id="guest-title" class="guest-names"><span>${name}</span></h2>
         <div class="short-rule" aria-hidden="true"></div>
         <p class="guest-message">Jessica et Bonheur seraient heureux de vous accueillir pour célébrer cette journée à vos côtés.</p>
-        <p class="guest-table-line">VOTRE TABLE <strong>${tableName}</strong></p>
+        <div class="guest-table-card" role="group" aria-label="Votre table : ${tableName}">
+          <span class="guest-table-label">VOTRE TABLE</span>
+          <span class="guest-table-ornament" aria-hidden="true">✳</span>
+          <strong class="guest-table-name">${tableName}</strong>
+        </div>
       </div>
     </section>`;
   const html = template
@@ -101,10 +105,10 @@ for (const invitee of invitees) {
   if (!html.includes(`<span>${escapeHtml(invitee.name)}</span>`)) {
     validationErrors.push(`nom incorrect dans ${filename}`);
   }
-  if (!html.includes(`<p class="guest-table-line">VOTRE TABLE <strong>${tableName}</strong></p>`)) {
+  if (!html.includes(`<strong class="guest-table-name">${tableName}</strong>`)) {
     validationErrors.push(`nom de table incorrect dans ${filename}`);
   }
-  if (/VOTRE TABLE\s*<strong>\d+<\/strong>/.test(html)) {
+  if (/guest-table-name">\d+<\/strong>/.test(html)) {
     validationErrors.push(`un numéro de table apparaît encore dans ${filename}`);
   }
   if (!readmeContent.includes(expectedReadmeRow)) {
