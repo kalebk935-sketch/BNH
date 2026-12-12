@@ -25,8 +25,8 @@ const tableNames = {
   14: 'ALAMANDA'
 };
 
-if (invitees.length !== 75) {
-  throw new Error(`75 entrées attendues dans Script/invitations.json, ${invitees.length} trouvées.`);
+if (invitees.length !== 77) {
+  throw new Error(`77 entrées attendues dans Script/invitations.json, ${invitees.length} trouvées.`);
 }
 
 function escapeHtml(value) {
@@ -52,8 +52,8 @@ for (const filename of fs.readdirSync(outputDirectory)) {
 
 for (const invitee of invitees) {
   const name = escapeHtml(invitee.name);
-  const tableName = tableNames[invitee.table];
-  const isCouple = Number(invitee.id) <= 63;
+  const tableName = invitee.table == null ? 'À DÉFINIR' : tableNames[invitee.table];
+  const isCouple = invitee.type === 'Couple' || Number(invitee.id) <= 63;
   const guestEyebrow = isCouple ? 'À L’ATTENTION DU COUPLE' : 'CETTE INVITATION EST POUR';
 
   if (!tableName) {
@@ -82,11 +82,11 @@ for (const invitee of invitees) {
 const readme = [
   '# Registre des invitations',
   '',
-  'Répertoire des 75 invitations. Les pages HTML personnalisées se trouvent dans le dossier `Invitations/`.',
+  `Répertoire des ${invitees.length} invitations. Les pages HTML personnalisées se trouvent dans le dossier \`Invitations/\`.`,
   '',
-  '| N° invitation | Type | Invité(s) | Téléphone / remarque du PDF |',
-  '| --- | --- | --- | --- |',
-  ...invitees.map(({ id, name, phone }) => `| INV-${id} | ${Number(id) <= 63 ? 'Couple' : 'Individuel'} | ${name} | ${phone} |`),
+  '| N° invitation | Type | Invité(s) | Table | Téléphone / remarque du PDF |',
+  '| --- | --- | --- | --- | --- |',
+  ...invitees.map(({ id, name, phone, type, table }) => `| INV-${id} | ${type ?? (Number(id) <= 63 ? 'Couple' : 'Individuel')} | ${name} | ${tableNames[table] ?? 'À définir'} | ${phone} |`),
   ''
 ].join('\n');
 fs.writeFileSync(path.join(projectRoot, 'README.md'), readme, 'utf8');
@@ -102,10 +102,10 @@ if (generatedFiles.length !== invitees.length) {
 for (const invitee of invitees) {
   const filename = `INV-${invitee.id}.html`;
   const html = fs.readFileSync(path.join(outputDirectory, filename), 'utf8');
-  const tableName = tableNames[invitee.table];
-  const isCouple = Number(invitee.id) <= 63;
+  const tableName = invitee.table == null ? 'À DÉFINIR' : tableNames[invitee.table];
+  const isCouple = invitee.type === 'Couple' || Number(invitee.id) <= 63;
   const guestEyebrow = isCouple ? 'À L’ATTENTION DU COUPLE' : 'CETTE INVITATION EST POUR';
-  const expectedReadmeRow = `| INV-${invitee.id} | ${isCouple ? 'Couple' : 'Individuel'} | ${invitee.name} | ${invitee.phone} |`;
+  const expectedReadmeRow = `| INV-${invitee.id} | ${isCouple ? 'Couple' : 'Individuel'} | ${invitee.name} | ${tableName} | ${invitee.phone} |`;
 
   if (!html.includes(`<span>${escapeHtml(invitee.name)}</span>`)) {
     validationErrors.push(`nom incorrect dans ${filename}`);
@@ -128,4 +128,5 @@ if (validationErrors.length) {
   throw new Error(validationErrors.join('\n'));
 }
 
-console.log(`${generatedFiles.length} invitations générées et vérifiées : 63 couples, 12 invitations individuelles.`);
+const coupleCount = invitees.filter((invitee) => invitee.type === 'Couple' || Number(invitee.id) <= 63).length;
+console.log(`${generatedFiles.length} invitations générées et vérifiées, dont ${coupleCount} invitations pour des couples.`);

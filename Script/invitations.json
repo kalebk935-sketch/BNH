@@ -73,5 +73,7 @@
   { "id": "072", "name": "NATHAN", "table": 14, "phone": "0992474000" },
   { "id": "073", "name": "MATAMBA PAULIN", "table": 14, "phone": "0977520638" },
   { "id": "074", "name": "ESPOIR & SHELA", "table": 14, "phone": "0978482384" },
-  { "id": "075", "name": "PARICE & TINA", "table": 14, "phone": "0858693174" }
+  { "id": "075", "name": "PARICE & TINA", "table": 14, "phone": "0858693174" },
+  { "id": "076", "name": "Doudou", "type": "Couple", "table": 8, "phone": "0990640512" },
+  { "id": "077", "name": "Rapha et Glody", "type": "Couple", "table": 14, "phone": "0973901636" }
 ]
