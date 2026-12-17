@@ -17,7 +17,10 @@ const invitees = [
   { id: '084', name: 'PAPA ALPHONSE', phone: '082 780 4627', table: 5 },
   { id: '085', name: 'LEON MPINDA', phone: '0825310532', table: 2 },
   { id: '086', name: 'COUPLE MONSIEUR JOEL', phone: '082 9039588', table: 13 },
-  { id: '087', name: 'MONSIEUR PATRICE', phone: '0972848457', table: 13 }
+  { id: '087', name: 'MONSIEUR PATRICE', phone: '0972848457', table: 13 },
+  { id: '088', name: 'ANGELLA', phone: '+260 77 7905165', table: 1 },
+  { id: '089', name: 'GOMER BONZADI', phone: '0823839396', table: 14 },
+  { id: '090', name: 'TONY BENZA', phone: '0973494888', table: 14 }
 ];
 
 const tableNames = {
@@ -87,4 +90,4 @@ for (const invitee of invitees) {
   fs.writeFileSync(path.join(outputDirectory, `INV-${invitee.id}.html`), html, 'utf8');
 }
 
-console.log(`${invitees.length} invitations créées dans new/ (INV-078 à INV-087).`);
+console.log(`${invitees.length} invitations créées dans new/ (INV-078 à INV-090).`);

@@ -25,8 +25,8 @@ const tableNames = {
   14: 'ALAMANDA'
 };
 
-if (invitees.length !== 77) {
-  throw new Error(`77 entrées attendues dans Script/invitations.json, ${invitees.length} trouvées.`);
+if (invitees.length !== 81) {
+  throw new Error(`81 entrées attendues dans Script/invitations.json, ${invitees.length} trouvées.`);
 }
 
 function escapeHtml(value) {

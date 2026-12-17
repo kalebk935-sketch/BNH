@@ -1,6 +1,6 @@
 # Registre des invitations
 
-Répertoire des 77 invitations. Les pages HTML personnalisées se trouvent dans le dossier `Invitations/`.
+Répertoire des 81 invitations. Les pages HTML personnalisées se trouvent dans le dossier `Invitations/`.
 
 | N° invitation | Type | Invité(s) | Table | Téléphone / remarque du PDF |
 | --- | --- | --- | --- | --- |
@@ -81,3 +81,7 @@ Répertoire des 77 invitations. Les pages HTML personnalisées se trouvent dans 
 | INV-075 | Individuel | PARICE & TINA | ALAMANDA | 0858693174 |
 | INV-076 | Couple | Doudou | CHRYSANTHEME | 0990640512 |
 | INV-077 | Couple | Rapha et Glody | ALAMANDA | 0973901636 |
+| INV-088 | Couple | ANGELLA | JASMIN | +260 77 7905165 |
+| INV-089 | Individuel | GOMER BONZADI | ALAMANDA | 0823839396 |
+| INV-090 | Individuel | TONY BENZA | ALAMANDA | 0973494888 |
+| INV-091 | Individuel | Serge Kayembe | ORCHIDEE | 0975775060 |
